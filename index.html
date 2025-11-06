@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Código de Ética — Estudiante de Ingeniería en Sistemas</title>
+        <style>
+            body{font-family: Arial, Helvetica, sans-serif;background:#fffdf6;color:#222;margin:0;padding:18px}
+            .cont{max-width:760px;margin:18px auto;padding:18px;border:2px solid #cbb78a;background:#ffffff;border-radius:8px}
+            h1{color:#7a5a3a;margin:0 0 6px 0;font-size:1.4rem; text-align: center;}
+            p.lead{color:#5a4a3a;margin:6px 0 14px 0}
+            h2{color:#7a5a3a;font-size:1.05rem;margin:12px 0 6px}
+            ul{margin:8px 0 12px 20px}
+            li{margin:6px 0}
+            .vermas{margin-left:10px;background:transparent;border:1px solid #d6c4a1;color:#7a5a3a;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:0.9rem}
+            /* Acordeón - caja clicable */
+            .acordeon .item{border:1px solid #e6dac0;border-radius:8px;margin:8px 0;overflow:hidden}
+            .box{display:block;width:100%;text-align:left;padding:10px 12px;background:#fbf8f2;border:none;cursor:pointer;font-weight:700;color:#6d4f34}
+            .box:focus{outline:2px solid #d6c4a1}
+            .content{padding:0 12px;max-height:0;overflow:hidden;transition:max-height 0.25s ease,padding 0.25s ease;background:#fff}
+            .item.open .content{padding:10px 12px;max-height:240px}
+            @media (max-width:480px){.cont{padding:12px}h1{font-size:1.2rem}}
+        </style>
+    </head>
+    <body>
+        <div class="cont">
+            <h1>Código de Ética — Estudiante de Ingeniería en Sistemas</h1>
+            <h2 style="text-align: center;">Uriel Campos Rivera</h2>
+            <h2>Principios básicos</h2>
+
+            <!-- Acordeón: cada principio es una caja clicable -->
+            <div class="acordeon">
+                <div class="item">
+                    <button class="box" aria-expanded="false">Integridad</button>
+                    <div class="content" hidden>
+                        <p>Ser honesto en tareas, exámenes y proyectos; evitar plagio y trampas. Ejemplo: citar código tomado de Internet o explicar claramente la ayuda recibida de un compañero.</p>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <button class="box" aria-expanded="false">Responsabilidad</button>
+                    <div class="content" hidden>
+                        <p>Cumplir con los acuerdos del equipo, entregar trabajos a tiempo y cuidar los recursos. Ejemplo: usar control de versiones y documentar las contribuciones propias al proyecto.</p>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <button class="box" aria-expanded="false">Confidencialidad</button>
+                    <div class="content" hidden>
+                        <p>Respetar datos y material sensible de usuarios o compañeros; pedir permiso antes de compartir datos. Ejemplo: anonimizar datos de prueba antes de publicarlos en un repositorio.</p>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <button class="box" aria-expanded="false">Seguridad</button>
+                    <div class="content" hidden>
+                        <p>No emplear conocimientos para causar daño; reportar fallos de forma responsable. Ejemplo: informar sobre un bug en la plataforma de la escuela al responsable en lugar de publicarlo públicamente sin permiso.</p>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <button class="box" aria-expanded="false">Respeto</button>
+                    <div class="content" hidden>
+                        <p>Mantener trato cortés en el aula, laboratorios y plataformas en línea; ser constructivo en las críticas. Ejemplo: comentar en un PR con sugerencias claras y amables.</p>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <button class="box" aria-expanded="false">Transparencia</button>
+                    <div class="content" hidden>
+                        <p>Documento adecuadamente mis proyectos, uso control de versiones y comparto información clara sobre el funcionamiento de mis sistemas.</p>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <button class="box" aria-expanded="false">Compromiso con el Aprendisaje</button>
+                    <div class="content" hidden>
+                        <p>Me esfuerzo por aprender de manera constante, actualizando mis conocimientos y habilidades técnicas con ética y dedicación.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <h2>Obligaciones concretas</h2>
+            <ul>
+                <li>Usar licencias y citar fuentes cuando reutilice código o documentación.</li>
+                <li>No compartir respuestas de evaluaciones ni subir contenido con derechos sin permiso.</li>
+                <li>Documentar el trabajo y usar control de versiones cuando sea posible.</li>
+                <li>Aplicar buenas practicas de programación</li>
+                <li>Evitar el uso indebido de la tecnología</li>
+                <li>Cumplir con plazos y compromisos</li>
+            </ul>
+
+            <h2>Compromiso personal</h2>
+            <p>Yo, como estudiante de Ingeniería en Sistemas, me comprometo a observar los principios y obligaciones anteriores.</p>
+        </div>
+
+        <script>
+            (function(){
+                // Acordeón accesible: cada .box alterna la clase 'open' en su .item padre
+                const items = document.querySelectorAll('.acordeon .item');
+                items.forEach(item => {
+                    const btn = item.querySelector('.box');
+                    const content = item.querySelector('.content');
+                    btn.addEventListener('click', () => {
+                        const isOpen = item.classList.contains('open');
+                        if(isOpen){
+                            item.classList.remove('open');
+                            btn.setAttribute('aria-expanded','false');
+                            content.setAttribute('hidden', '');
+                        } else {
+                            item.classList.add('open');
+                            btn.setAttribute('aria-expanded','true');
+                            content.removeAttribute('hidden');
+                        }
+                    });
+                    // Soporte teclado (Enter / Space)
+                    btn.addEventListener('keydown', (e) => {
+                        if(e.key === 'Enter' || e.key === ' '){
+                            e.preventDefault();
+                            btn.click();
+                        }
+                    });
+                });
+            })();
+        </script>
+    </body>
+</html>
